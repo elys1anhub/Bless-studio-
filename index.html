@@ -1,491 +1,508 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Bless Studio · Christmas Gathering 2026 | Dumka</title>
-
-  <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-
-  <!-- Tailwind CSS -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Bless Studio — Christmas Gathering 2026</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Plus Jakarta Sans', 'sans-serif'],
-            display: ['Space Grotesk', 'sans-serif'],
-          },
-          colors: {
-            studioBlack: '#0A0A0C',
-            studioCharcoal: '#141418',
-            studioCrimson: '#E11D48',
-            studioCoral: '#F43F5E',
-            festiveGold: '#F59E0B',
-            festivePine: '#10B981',
-          }
-        }
-      }
-    }
-  </script>
-
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bs-bg: #f4f4f4;
+      --bs-surface: #ffffff;
+      --bs-black: #0f0f0f;
+      --bs-muted: #525252;
+      --bs-red: #dc2626;
+      --bs-red-dark: #b91c1c;
+      --bs-border: rgba(15, 15, 15, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     html, body {
       margin: 0;
       padding: 0;
-      background-color: #050507;
-      color: #F8FAFC;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      background: var(--bs-bg);
+      color: var(--bs-black);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    /* App-like vertical scroll container */
-    .snap-container {
-      height: 100dvh;
-      overflow-y: auto;
-      scroll-snap-type: y proximity;
-      scroll-behavior: smooth;
+    .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    .snap-container::-webkit-scrollbar {
-      display: none;
-    }
 
-    .snap-section {
-      scroll-snap-align: start;
-    }
-
-    /* Subtle festive grid backdrop */
-    .bg-studio-grid {
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-      background-size: 28px 28px;
-    }
-
-    /* Subtle snowfall animation */
-    .snow-layer {
-      pointer-events: none;
+    /* Snowfall canvas */
+    #snow-canvas {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100dvh;
+      pointer-events: none;
       z-index: 40;
-      overflow: hidden;
       transition: opacity 0.4s ease;
     }
-    .snowflake {
-      position: absolute;
-      top: -12px;
-      background: rgba(255, 255, 255, 0.85);
-      border-radius: 50%;
-      animation-name: snowfall;
-      animation-timing-function: linear;
-      animation-iteration-count: infinite;
-    }
-    @keyframes snowfall {
-      0% { transform: translateY(-10px) translateX(0px); opacity: 0; }
-      10% { opacity: 0.85; }
-      90% { opacity: 0.7; }
-      100% { transform: translateY(105vh) translateX(24px); opacity: 0; }
+
+    /* Black frosted sticky header */
+    .glass-header {
+      background: rgba(15, 15, 15, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    /* Scroll cue bounce */
-    @keyframes floatDown {
-      0%, 100% { transform: translateY(0); opacity: 0.9; }
-      50% { transform: translateY(6px); opacity: 0.4; }
+    /* Crisp white cards with black border accents */
+    .studio-card {
+      background: var(--bs-surface);
+      border: 1px solid var(--bs-border);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
-    .animate-float-down {
-      animation: floatDown 2s ease-in-out infinite;
+    .studio-card:active {
+      transform: scale(0.985);
+    }
+    @media (hover: hover) {
+      .studio-card:hover {
+        transform: translateY(-2px);
+        border-color: rgba(220, 38, 38, 0.35);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+      }
     }
 
-    /* Image card smooth zoom */
-    .team-img {
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    .pb-safe {
+      padding-bottom: max(2rem, env(safe-area-inset-bottom));
     }
-    .team-card:hover .team-img {
-      transform: scale(1.03);
-    }
-
-    /* Glass surface */
-    .glass-card {
-      background: rgba(20, 20, 24, 0.78);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    .pt-safe {
+      padding-top: env(safe-area-inset-top);
     }
   </style>
 </head>
-<body class="flex justify-center items-center min-h-screen bg-[#050507]">
+<body class="antialiased selection:bg-[#dc2626] selection:text-white">
 
-  <!-- Subtle Toggleable Snow Layer -->
-  <div id="snowLayer" class="snow-layer" aria-hidden="true"></div>
+  <!-- Gentle Snowfall Overlay -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
-  <!-- Mobile-First Phone Wrapper (Full screen on mobile, crisp 448px frame on desktop) -->
-  <div class="relative w-full max-w-[448px] h-[100dvh] bg-studioBlack shadow-2xl md:rounded-[30px] md:h-[94vh] md:max-h-[880px] md:border md:border-zinc-800/80 overflow-hidden flex flex-col">
+  <!-- Compact Mobile-First Sticky Header (Black / White / Red) -->
+  <header class="glass-header sticky top-0 z-30 pt-safe text-white">
+    <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+      <a href="#top" class="font-extrabold tracking-tight text-sm sm:text-base whitespace-nowrap flex items-center gap-2 text-white">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#dc2626]"></span>
+        BLESS STUDIO
+      </a>
 
-    <!-- Top Reading Progress Bar -->
-    <div class="absolute top-0 left-0 right-0 z-50 h-1 bg-zinc-900">
-      <div id="progressBar" class="h-full bg-gradient-to-r from-studioCrimson via-festiveGold to-festivePine transition-all duration-150" style="width: 8%;"></div>
+      <!-- Horizontally scrollable pill links -->
+      <nav aria-label="Primary" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
+        <a href="#about" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-white hover:bg-[#dc2626] transition whitespace-nowrap">About</a>
+        <a href="#team" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-white hover:bg-[#dc2626] transition whitespace-nowrap">Team</a>
+        <a href="#brands" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-white hover:bg-[#dc2626] transition whitespace-nowrap">Brands</a>
+      </nav>
+
+      <!-- 44x44 Snowfall Toggle -->
+      <button id="snow-toggle" type="button" aria-label="Toggle snowfall" title="Toggle snowfall"
+        class="w-11 h-11 -mr-2 flex items-center justify-center rounded-full text-white/85 hover:bg-white/10 active:bg-white/20 shrink-0 transition">
+        <svg id="snow-icon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="2" x2="12" y2="22"></line>
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+          <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+          <line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line>
+        </svg>
+      </button>
     </div>
+  </header>
 
-    <!-- Floating Snow Toggle Pill -->
-    <button id="snowToggleBtn" type="button"
-      class="absolute top-3.5 right-3.5 z-50 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-900/85 border border-zinc-700/80 backdrop-blur text-[11px] font-semibold text-zinc-200 hover:border-studioCoral transition">
-      <span id="snowDot" class="w-1.5 h-1.5 rounded-full bg-festivePine"></span>
-      <span id="snowLabel">Snow: On</span>
-    </button>
+  <main id="top" class="relative z-10">
 
-    <!-- Main Scrollable Vertical Content -->
-    <main id="scrollContainer" class="snap-container w-full h-full bg-studio-grid pb-16">
-
-      <!-- ============================================================ -->
-      <!-- 1. HERO / WELCOME BANNER                                     -->
-      <!-- ============================================================ -->
-      <section class="snap-section relative min-h-[100dvh] flex flex-col justify-between px-6 pt-16 pb-20 bg-gradient-to-b from-studioBlack via-[#180C10] to-studioBlack overflow-hidden">
-        <!-- Ambient festive glows -->
-        <div class="pointer-events-none absolute -top-20 -left-16 w-64 h-64 rounded-full bg-studioCrimson/20 blur-3xl"></div>
-        <div class="pointer-events-none absolute bottom-16 -right-20 w-56 h-56 rounded-full bg-festiveGold/15 blur-3xl"></div>
-        <div class="pointer-events-none absolute bottom-40 left-6 w-40 h-40 rounded-full bg-festivePine/10 blur-3xl"></div>
-
-        <!-- Top Event Badge -->
-        <div class="relative z-10 flex items-center gap-2">
-          <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-studioCrimson/15 border border-studioCrimson/40 text-studioCoral text-[11px] font-bold tracking-widest uppercase">
-            <svg class="w-3.5 h-3.5 text-festiveGold" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2l2.39 6.26L21 9.27l-5 4.14 1.56 6.59L12 16.5l-5.56 3.5L8 13.41l-5-4.14 6.61-1.01L12 2z"/>
-            </svg>
-            Christmas Gathering 2026
-          </span>
+    <!-- Hero Section (Bold Black Backdrop with Red & White Contrast) -->
+    <section class="bg-[#0f0f0f] text-white border-b-4 border-[#dc2626]">
+      <div class="max-w-5xl mx-auto px-4 pt-12 pb-12 sm:pt-20 sm:pb-16 text-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 mb-5">
+          <span class="w-2 h-2 rounded-full bg-[#dc2626]"></span>
+          <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-white/90">Christmas Gathering 2026</span>
         </div>
 
-        <!-- Hero Headline -->
-        <div class="relative z-10 my-auto py-8">
-          <p class="font-display text-xs font-bold tracking-[0.22em] text-festiveGold uppercase mb-3">
-            You’re Invited
-          </p>
-          <h1 class="font-display text-[42px] leading-[1.04] font-bold tracking-tight text-white">
-            Bless Studio
-          </h1>
-          <h2 class="font-display text-2xl font-semibold text-studioCoral mt-1.5">
-            Christmas Gathering 2026
-          </h2>
+        <h1 class="font-display text-4xl sm:text-6xl font-bold tracking-tight text-white leading-[1.1]">
+          Celebrating Together at <span class="italic text-[#dc2626]">Bless Studio</span>
+        </h1>
 
-          <div class="mt-5 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-medium text-zinc-200">
-            <svg class="w-4 h-4 text-festivePine shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-            </svg>
-            <span>Saturday, December 19, 2026 · Dumka, Jharkhand</span>
-          </div>
-
-          <p class="text-[15px] text-zinc-300 mt-5 leading-relaxed max-w-[360px]">
-            A warm evening of stories, celebration, and creativity with the people behind Bless Studio.
-          </p>
-
-          <!-- Decorative divider -->
-          <div class="flex items-center gap-2 mt-7">
-            <span class="h-1 w-10 rounded-full bg-studioCrimson"></span>
-            <span class="h-1 w-3 rounded-full bg-festiveGold"></span>
-            <span class="h-1 w-3 rounded-full bg-festivePine"></span>
-          </div>
-        </div>
-
-        <!-- Smooth Scroll Cue -->
-        <a href="#about" class="relative z-10 flex flex-col items-center gap-1 text-zinc-400 text-xs font-medium hover:text-white transition">
-          <span>Scroll to meet the studio</span>
-          <svg class="w-5 h-5 text-studioCoral animate-float-down" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-          </svg>
-        </a>
-      </section>
-
-      <!-- ============================================================ -->
-      <!-- 2. BRIEF ABOUT BLESS STUDIO                                  -->
-      <!-- ============================================================ -->
-      <section id="about" class="snap-section px-6 py-14 bg-zinc-50 text-studioBlack border-y border-zinc-200">
-        <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-studioCrimson">About Us</span>
-        <h2 class="font-display text-3xl font-bold tracking-tight text-studioBlack mt-1">
-          Who We Are
-        </h2>
-
-        <p class="text-[15px] text-zinc-700 leading-relaxed mt-4">
-          Bless Studio is a creative media production and education studio based in Dumka, Jharkhand. Built by storytellers, filmmakers, editors, and designers, we craft visual stories and mentor emerging creators through <span class="font-bold text-studioBlack">BCAFD (Bless Creative and Film Direction)</span>.
+        <p class="mt-4 text-sm sm:text-base text-white/75 max-w-xl mx-auto leading-relaxed">
+          December 19, 2026 &mdash; A warm gathering of our creative team, interns, friends, and collaborators to celebrate a year of stories well told.
         </p>
 
-        <!-- Compact 3-pill strip -->
-        <div class="flex flex-wrap gap-2 mt-6">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-studioBlack text-white text-[11px] font-semibold">
-            <span class="w-1.5 h-1.5 rounded-full bg-studioCoral"></span>
-            Media Production
-          </span>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-studioBlack text-white text-[11px] font-semibold">
-            <span class="w-1.5 h-1.5 rounded-full bg-festiveGold"></span>
-            Visual Storytelling
-          </span>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-studioCrimson text-white text-[11px] font-semibold">
-            <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
-            Creative Education (BCAFD)
-          </span>
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <a href="#brands" class="px-6 py-2.5 rounded-full bg-[#dc2626] text-white text-xs sm:text-sm font-semibold hover:bg-[#b91c1c] transition shadow-lg shadow-red-900/30">
+            People &amp; Brands
+          </a>
+          <a href="#team" class="px-6 py-2.5 rounded-full bg-white text-[#0f0f0f] text-xs sm:text-sm font-semibold hover:bg-neutral-200 transition">
+            Meet the Team
+          </a>
         </div>
-      </section>
-
-      <!-- ============================================================ -->
-      <!-- 3. MEET OUR CREATIVE TEAM                                    -->
-      <!-- ============================================================ -->
-      <section id="team" class="snap-section px-5 py-14 bg-studioBlack">
-        <div class="px-1 mb-7">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-festiveGold">The People</span>
-            <span class="text-[11px] text-zinc-500 font-medium">Dumka Studio</span>
-          </div>
-          <h2 class="font-display text-3xl font-bold tracking-tight text-white mt-1">
-            Meet Our Creative Team
-          </h2>
-          <p class="text-sm text-zinc-400 mt-1.5">
-            The filmmakers, editors, designers, and interns bringing Bless Studio to life.
-          </p>
-        </div>
-
-        <!-- Team Roster Cards (2-col grid on wider screens, crisp single column for portrait impact) -->
-        <div class="grid grid-cols-1 gap-5">
-
-          <!-- 1. Bless Emanuel Tudu -->
-          <article class="team-card glass-card rounded-2xl overflow-hidden shadow-xl">
-            <div class="relative aspect-square w-full bg-zinc-200 overflow-hidden">
-              <img src="CRAUSEL-MAIN_02.jpg" alt="Bless Emanuel Tudu — Director at Bless Studio"
-                   class="team-img w-full h-full object-cover object-top"
-                   onerror="this.onerror=null;this.src='https://placehold.co/800x800/18181b/f43f5e?text=Bless+Emanuel+Tudu%0A(CRAUSEL-MAIN_02.jpg)';">
-              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-studioBlack/80 backdrop-blur text-[10px] font-bold tracking-wider uppercase text-festiveGold border border-festiveGold/30">
-                Director
-              </span>
-            </div>
-            <div class="p-4">
-              <h3 class="font-display text-xl font-bold text-white">Bless Emanuel Tudu</h3>
-              <p class="text-xs font-semibold text-studioCoral mt-0.5">Director at Bless Studio</p>
-              <p class="text-xs text-zinc-400 mt-1.5">Film Maker · Visual Storyteller · Educator</p>
-            </div>
-          </article>
-
-          <!-- 2. Marry Serena Kisku -->
-          <article class="team-card glass-card rounded-2xl overflow-hidden shadow-xl">
-            <div class="relative aspect-square w-full bg-zinc-200 overflow-hidden">
-              <img src="CRAUSEL-MAIN_03.jpg" alt="Marry Serena Kisku — Manager at Bless Studio"
-                   class="team-img w-full h-full object-cover object-top"
-                   onerror="this.onerror=null;this.src='https://placehold.co/800x800/18181b/f43f5e?text=Marry+Serena+Kisku%0A(CRAUSEL-MAIN_03.jpg)';">
-              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-studioBlack/80 backdrop-blur text-[10px] font-bold tracking-wider uppercase text-zinc-200 border border-white/15">
-                Management
-              </span>
-            </div>
-            <div class="p-4">
-              <h3 class="font-display text-xl font-bold text-white">Marry Serena Kisku</h3>
-              <p class="text-xs font-semibold text-studioCoral mt-0.5">Manager at Bless Studio</p>
-            </div>
-          </article>
-
-          <!-- 3 & 4. Deepak Kisku & Nikhil Soren -->
-          <div class="grid grid-cols-2 gap-3.5">
-            <!-- Deepak Kisku -->
-            <article class="team-card glass-card rounded-2xl overflow-hidden shadow-lg">
-              <div class="relative aspect-square w-full bg-zinc-200 overflow-hidden">
-                <img src="CRAUSEL-MAIN_04.jpg" alt="Deepak Kisku — Editor"
-                     class="team-img w-full h-full object-cover object-top"
-                     onerror="this.onerror=null;this.src='https://placehold.co/600x600/18181b/f43f5e?text=Deepak+Kisku%0A(CRAUSEL-MAIN_04.jpg)';">
-              </div>
-              <div class="p-3.5">
-                <h3 class="font-display text-base font-bold text-white leading-tight">Deepak Kisku</h3>
-                <p class="text-xs font-semibold text-studioCoral mt-0.5">Editor</p>
-              </div>
-            </article>
-
-            <!-- Nikhil Soren -->
-            <article class="team-card glass-card rounded-2xl overflow-hidden shadow-lg">
-              <div class="relative aspect-square w-full bg-zinc-200 overflow-hidden">
-                <img src="CRAUSEL-MAIN_05.jpg" alt="Nikhil Soren — Designer"
-                     class="team-img w-full h-full object-cover object-top"
-                     onerror="this.onerror=null;this.src='https://placehold.co/600x600/18181b/f43f5e?text=Nikhil+Soren%0A(CRAUSEL-MAIN_05.jpg)';">
-              </div>
-              <div class="p-3.5">
-                <h3 class="font-display text-base font-bold text-white leading-tight">Nikhil Soren</h3>
-                <p class="text-xs font-semibold text-studioCoral mt-0.5">Designer</p>
-              </div>
-            </article>
-          </div>
-
-          <!-- Dedicated "Our Interns" Showcase Card -->
-          <article class="team-card glass-card rounded-2xl overflow-hidden shadow-xl border border-festivePine/30 mt-1">
-            <div class="relative aspect-square w-full bg-zinc-200 overflow-hidden">
-              <img src="CRAUSEL-MAIN_07.jpg" alt="Our Interns — Piyus Hembrom, Sanat Hansda, Premlata Soren"
-                   class="team-img w-full h-full object-cover object-center"
-                   onerror="this.onerror=null;this.src='https://placehold.co/800x800/18181b/10b981?text=Our+Interns%0A(CRAUSEL-MAIN_07.jpg)';">
-              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-festivePine/90 text-[10px] font-bold tracking-wider uppercase text-studioBlack">
-                Our Interns
-              </span>
-            </div>
-            <div class="p-4">
-              <h3 class="font-display text-lg font-bold text-white">Our Interns</h3>
-              <div class="flex flex-wrap gap-2 mt-2.5">
-                <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-zinc-200">Piyus Hembrom</span>
-                <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-zinc-200">Sanat Hansda</span>
-                <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-zinc-200">Premlata Soren</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Full Group Team Photo Showcase -->
-          <div class="mt-3 space-y-3.5">
-            <div class="px-1">
-              <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-studioCoral">One Studio · One Crew</span>
-              <h3 class="font-display text-2xl font-bold text-white mt-0.5">The Full Team</h3>
-            </div>
-
-            <div class="team-card glass-card rounded-2xl overflow-hidden shadow-xl">
-              <img src="CRAUSEL-MAIN_01.jpg" alt="Meet Our Creative Team — Bless Studio Group Photo"
-                   class="team-img w-full h-auto object-cover"
-                   onerror="this.onerror=null;this.src='https://placehold.co/800x800/e4e4e7/18181b?text=Meet+Our+Creative+Team%0A(CRAUSEL-MAIN_01.jpg)';">
-            </div>
-
-            <div class="team-card glass-card rounded-2xl overflow-hidden shadow-xl">
-              <img src="CRAUSEL-MAIN_08.jpg" alt="Bless Studio Full Crew"
-                   class="team-img w-full h-auto object-cover"
-                   onerror="this.onerror=null;this.src='https://placehold.co/800x800/e4e4e7/18181b?text=Bless+Studio+Full+Crew%0A(CRAUSEL-MAIN_08.jpg)';">
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- ============================================================ -->
-      <!-- 4. EVENT SCHEDULE & DETAILS (PLACEHOLDER SECTION)            -->
-      <!-- ============================================================ -->
-      <section id="details" class="snap-section px-6 py-14 bg-gradient-to-b from-studioCharcoal to-studioBlack border-t border-zinc-800/80">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-festiveGold">Coming Soon</span>
-          <span class="px-2 py-0.5 rounded-full bg-festiveGold/15 border border-festiveGold/30 text-[10px] font-semibold text-festiveGold">
-            Updating Today
-          </span>
-        </div>
-        <h2 class="font-display text-3xl font-bold tracking-tight text-white">
-          Event Schedule &amp; Details
-        </h2>
-        <p class="text-sm text-zinc-400 mt-1.5 mb-6">
-          More updates for tomorrow’s Christmas Gathering will be added right here.
-        </p>
-
-        <div class="space-y-3">
-          <!-- Placeholder: Schedule -->
-          <div class="glass-card rounded-2xl p-4 flex items-start gap-3.5 border-dashed border-zinc-700">
-            <div class="shrink-0 w-10 h-10 rounded-xl bg-studioCrimson/15 text-studioCoral flex items-center justify-center">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-              </svg>
-            </div>
-            <div>
-              <h3 class="font-display text-base font-bold text-white">Schedule &amp; Timings</h3>
-              <p class="text-xs text-zinc-400 mt-1">Event start time, welcome note, games &amp; dinner timings — to be updated shortly.</p>
-            </div>
-          </div>
-
-          <!-- Placeholder: Venue Pin -->
-          <div class="glass-card rounded-2xl p-4 flex items-start gap-3.5 border-dashed border-zinc-700">
-            <div class="shrink-0 w-10 h-10 rounded-xl bg-festivePine/15 text-festivePine flex items-center justify-center">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-              </svg>
-            </div>
-            <div>
-              <h3 class="font-display text-base font-bold text-white">Venue Pin</h3>
-              <p class="text-xs text-zinc-400 mt-1">Bless Studio, Dumka, Jharkhand — exact Google Maps link coming soon.</p>
-            </div>
-          </div>
-
-          <!-- Placeholder: Special Moments -->
-          <div class="glass-card rounded-2xl p-4 flex items-start gap-3.5 border-dashed border-zinc-700">
-            <div class="shrink-0 w-10 h-10 rounded-xl bg-festiveGold/15 text-festiveGold flex items-center justify-center">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
-              </svg>
-            </div>
-            <div>
-              <h3 class="font-display text-base font-bold text-white">Special Moments</h3>
-              <p class="text-xs text-zinc-400 mt-1">Screenings, music, team highlights &amp; festive surprises — stay tuned.</p>
-            </div>
-          </div>
-        </div>
-
-        <p class="text-[11px] text-zinc-500 text-center mt-8">
-          Keep this HTML file in the same folder as your <code class="text-zinc-400">CRAUSEL-MAIN_*.jpg</code> images so they load instantly.
-        </p>
-      </section>
-
-    </main>
-
-    <!-- ============================================================ -->
-    <!-- 5. STICKY COMPACT FOOTER                                     -->
-    <!-- ============================================================ -->
-    <footer class="absolute bottom-0 left-0 right-0 z-50 bg-studioBlack/92 backdrop-blur-md border-t border-zinc-800/90 px-4 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-studioCrimson animate-pulse"></span>
-        <span class="font-display text-xs font-bold tracking-wide text-white">
-          Merry Christmas from Bless Studio
-        </span>
       </div>
-      <span class="text-[10px] font-semibold text-festiveGold uppercase tracking-wider">
-        Dec 19 · Dumka
-      </span>
-    </footer>
+    </section>
 
+    <!-- Brief About Section -->
+    <section id="about" class="scroll-mt-16 max-w-5xl mx-auto px-4 py-10 sm:py-14">
+      <div class="studio-card rounded-3xl p-6 sm:p-10 border-t-4 border-t-[#0f0f0f]">
+        <div class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-[#dc2626] mb-2">
+          <span class="w-6 h-[2px] bg-[#dc2626]"></span>
+          About Us
+        </div>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-[#0f0f0f]">About Bless Studio</h2>
+        <p class="mt-3 text-sm sm:text-base text-[#404040] leading-relaxed max-w-2xl">
+          Bless Studio is a creative production studio focused on visual storytelling, filmmaking, design, and hands-on creative education. Driven by a tight-knit team of storytellers, editors, and designers, we bring ideas to life through sharp visuals, authentic narratives, and collaborative workshops.
+        </p>
+
+        <!-- Three Core Pillar Cards -->
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="rounded-2xl bg-[#0f0f0f] text-white p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#dc2626] mb-1.5">01</div>
+            <h3 class="font-bold text-sm sm:text-base text-white">Visual Storytelling</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-white/75 leading-relaxed">
+              Crafting compelling films, photography, and narratives that connect deeply with audiences.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-[#dc2626] text-white p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-white/80 mb-1.5">02</div>
+            <h3 class="font-bold text-sm sm:text-base text-white">Creative Production</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-white/90 leading-relaxed">
+              End-to-end editing, graphic design, and brand-ready visual assets built with precision.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white border-2 border-[#0f0f0f] p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#dc2626] mb-1.5">03</div>
+            <h3 class="font-bold text-sm sm:text-base text-[#0f0f0f]">Workshops &amp; Mentorship</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-[#525252] leading-relaxed">
+              Hosting hands-on sessions, lens showcases, and creative mentorship with industry partners like Tamron.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team / Staff Introduction Section -->
+    <section id="team" class="scroll-mt-16 max-w-5xl mx-auto px-4 py-8 sm:py-12">
+      <div class="text-center mb-6 sm:mb-8">
+        <div class="text-[11px] font-bold uppercase tracking-widest text-[#dc2626] mb-1.5">The People Behind It</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#0f0f0f]">Meet Our Creative Team</h2>
+      </div>
+
+      <!-- Featured Group Banners (CRAUSEL-MAIN_01 & 08) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+        <figure class="studio-card rounded-2xl overflow-hidden">
+          <div class="aspect-square w-full bg-[#e9e9e9]">
+            <img src="CRAUSEL-MAIN_01.jpg" alt="Meet Our Creative Team at Bless Studio" class="w-full h-full object-cover object-center" />
+          </div>
+        </figure>
+        <figure class="studio-card rounded-2xl overflow-hidden">
+          <div class="aspect-square w-full bg-[#e9e9e9]">
+            <img src="CRAUSEL-MAIN_08.jpg" alt="Bless Studio Team Group Portrait" class="w-full h-full object-cover object-center" />
+          </div>
+        </figure>
+      </div>
+
+      <!-- Core Staff Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+        <!-- Bless Emanuel Tudu -->
+        <article class="studio-card rounded-2xl overflow-hidden">
+          <div class="aspect-[4/5] sm:aspect-square w-full bg-[#ededed]">
+            <img src="CRAUSEL-MAIN_02.jpg" alt="Bless Emanuel Tudu — Director at Bless Studio" class="w-full h-full object-cover object-top" />
+          </div>
+          <div class="p-4 border-t border-black/5">
+            <h3 class="font-bold text-base text-[#0f0f0f]">Bless Emanuel Tudu</h3>
+            <p class="text-xs font-semibold text-[#dc2626]">Director at Bless Studio</p>
+            <p class="text-xs text-[#525252] mt-1">Film Maker &bull; Visual Storyteller &bull; Educator</p>
+          </div>
+        </article>
+
+        <!-- Marry Serena Kisku -->
+        <article class="studio-card rounded-2xl overflow-hidden">
+          <div class="aspect-[4/5] sm:aspect-square w-full bg-[#ededed]">
+            <img src="CRAUSEL-MAIN_03.jpg" alt="Marry Serena Kisku — Manager at Bless Studio" class="w-full h-full object-cover object-top" />
+          </div>
+          <div class="p-4 border-t border-black/5">
+            <h3 class="font-bold text-base text-[#0f0f0f]">Marry Serena Kisku</h3>
+            <p class="text-xs font-semibold text-[#dc2626]">Manager at Bless Studio</p>
+            <p class="text-xs text-[#525252] mt-1">Studio Operations &amp; Coordination</p>
+          </div>
+        </article>
+
+        <!-- Deepak Kisku -->
+        <article class="studio-card rounded-2xl overflow-hidden">
+          <div class="aspect-[4/5] sm:aspect-square w-full bg-[#ededed]">
+            <img src="CRAUSEL-MAIN_04.jpg" alt="Deepak Kisku — Editor" class="w-full h-full object-cover object-top" />
+          </div>
+          <div class="p-4 border-t border-black/5">
+            <h3 class="font-bold text-base text-[#0f0f0f]">Deepak Kisku</h3>
+            <p class="text-xs font-semibold text-[#dc2626]">Editor</p>
+            <p class="text-xs text-[#525252] mt-1">Post-Production &amp; Visual Editing</p>
+          </div>
+        </article>
+
+        <!-- Nikhil Soren -->
+        <article class="studio-card rounded-2xl overflow-hidden">
+          <div class="aspect-[4/5] sm:aspect-square w-full bg-[#ededed]">
+            <img src="CRAUSEL-MAIN_05.jpg" alt="Nikhil Soren — Designer" class="w-full h-full object-cover object-top" />
+          </div>
+          <div class="p-4 border-t border-black/5">
+            <h3 class="font-bold text-base text-[#0f0f0f]">Nikhil Soren</h3>
+            <p class="text-xs font-semibold text-[#dc2626]">Designer</p>
+            <p class="text-xs text-[#525252] mt-1">Graphic Design &amp; Visual Identity</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Interns Feature Card (Uncropped: object-contain & natural aspect) -->
+      <article class="studio-card rounded-2xl overflow-hidden border-2 border-[#0f0f0f]">
+        <div class="w-full bg-[#e9e9e9] flex items-center justify-center">
+          <img src="CRAUSEL-MAIN_07.jpg" alt="Our Interns — Piyus Hembrom, Sanat Hansda, Premlata Soren" class="w-full h-auto max-h-[600px] object-contain" />
+        </div>
+        <div class="p-4 sm:p-5 bg-[#0f0f0f] text-white text-center sm:text-left sm:flex sm:items-center sm:justify-between gap-4">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-widest text-[#dc2626]">Our Interns</p>
+            <h3 class="font-bold text-base sm:text-lg text-white mt-0.5">Piyus Hembrom &bull; Sanat Hansda &bull; Premlata Soren</h3>
+          </div>
+          <span class="inline-block mt-2 sm:mt-0 px-3 py-1 rounded-full bg-[#dc2626] text-[11px] font-semibold text-white">Next-Gen Creators</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- People & Brands We've Worked With (Rebuilt with your new filenames) -->
+    <section id="brands" class="scroll-mt-16 bg-[#0f0f0f] text-white py-12 sm:py-16 mt-8 border-t-4 border-[#dc2626]">
+      <div class="max-w-5xl mx-auto px-4">
+        <div class="text-center mb-6 sm:mb-8">
+          <div class="text-[11px] font-bold uppercase tracking-widest text-[#dc2626] mb-1.5">Collaborations &amp; Workshops</div>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">People &amp; Brands We've Worked With</h2>
+          <p class="mt-2 text-xs sm:text-sm text-white/65">Tap any photo to view full size.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Wide Featured Card: Group Workshop Photo (101_3.jpg) -->
+          <button type="button"
+            class="lightbox-trigger rounded-2xl overflow-hidden text-left sm:col-span-2 group bg-[#181818] border border-white/10 hover:border-[#dc2626] transition"
+            data-src="101_3.jpg"
+            data-title="Bless Studio Workshop Community"
+            data-caption="Celebrating creators, learners, and mentors together at Bless Studio.">
+            <div class="aspect-[4/3] sm:aspect-[16/9] w-full bg-[#1a1a1a] overflow-hidden">
+              <img src="101_3.jpg" alt="Bless Studio Workshop Community" class="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-300" />
+            </div>
+            <div class="p-4 sm:p-5">
+              <span class="text-[10px] font-bold uppercase tracking-widest text-[#dc2626]">Community</span>
+              <h3 class="font-bold text-base sm:text-lg text-white mt-0.5">Bless Studio Workshop Community</h3>
+              <p class="text-xs sm:text-sm text-white/70 mt-0.5">A growing family of creators, learners, and mentors collaborating at the studio.</p>
+            </div>
+          </button>
+
+          <!-- Tamron Showcase (103_2.jpg) -->
+          <button type="button"
+            class="lightbox-trigger rounded-2xl overflow-hidden text-left group bg-[#181818] border border-white/10 hover:border-[#dc2626] transition"
+            data-src="103_2.jpg"
+            data-title="Tamron Lens Showcase & Workshop"
+            data-caption="Hands-on lens display and technical session with Tamron at Bless Studio.">
+            <div class="aspect-[4/3] w-full bg-[#1a1a1a] overflow-hidden">
+              <img src="103_2.jpg" alt="Tamron Lens Showcase & Workshop" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" />
+            </div>
+            <div class="p-4">
+              <span class="text-[10px] font-bold uppercase tracking-widest text-[#dc2626]">Brand Partner</span>
+              <h3 class="font-bold text-sm sm:text-base text-white mt-0.5">Tamron Lens Showcase</h3>
+              <p class="text-xs text-white/70 mt-0.5">Hands-on lens display and technical session.</p>
+            </div>
+          </button>
+
+          <!-- Poster Design Session (107_3.jpg) -->
+          <button type="button"
+            class="lightbox-trigger rounded-2xl overflow-hidden text-left group bg-[#181818] border border-white/10 hover:border-[#dc2626] transition"
+            data-src="107_3.jpg"
+            data-title="Poster Design & Visual Storytelling Session"
+            data-caption="Breaking down composition, visual hierarchy, and poster craft.">
+            <div class="aspect-[4/3] w-full bg-[#1a1a1a] overflow-hidden">
+              <img src="107_3.jpg" alt="Poster Design Session" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" />
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold text-sm sm:text-base text-white">Poster Design &amp; Visual Storytelling</h3>
+              <p class="text-xs text-white/70 mt-0.5">Composition and creative breakdown session.</p>
+            </div>
+          </button>
+
+          <!-- Wedding Photography Workshop (wedding photography workshop_2.jpg) -->
+          <button type="button"
+            class="lightbox-trigger rounded-2xl overflow-hidden text-left group bg-[#181818] border border-white/10 hover:border-[#dc2626] transition"
+            data-src="wedding photography workshop_2.jpg"
+            data-title="Wedding Photography Workshop"
+            data-caption="Anticipating the moment before it happens — candid storytelling behind the lens.">
+            <div class="aspect-[4/3] w-full bg-[#1a1a1a] overflow-hidden">
+              <img src="wedding photography workshop_2.jpg" alt="Wedding Photography Workshop" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" />
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold text-sm sm:text-base text-white">Wedding Photography Workshop</h3>
+              <p class="text-xs text-white/70 mt-0.5">Candid photography and storytelling talk.</p>
+            </div>
+          </button>
+
+          <!-- Photographer's Eye (105_3.jpg) -->
+          <button type="button"
+            class="lightbox-trigger rounded-2xl overflow-hidden text-left group bg-[#181818] border border-white/10 hover:border-[#dc2626] transition"
+            data-src="105_3.jpg"
+            data-title="The Photographer's Eye"
+            data-caption="Light, shadow, framing, emotion, and finding the story in every frame.">
+            <div class="aspect-[4/3] w-full bg-[#1a1a1a] overflow-hidden">
+              <img src="105_3.jpg" alt="The Photographer's Eye Session" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" />
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold text-sm sm:text-base text-white">The Photographer's Eye</h3>
+              <p class="text-xs text-white/70 mt-0.5">Light, framing, emotion, and visual narrative.</p>
+            </div>
+          </button>
+
+          <!-- Social Media Content Pillars (102_3.jpg) -->
+          <button type="button"
+            class="lightbox-trigger rounded-2xl overflow-hidden text-left sm:col-span-2 group bg-[#181818] border border-white/10 hover:border-[#dc2626] transition"
+            data-src="102_3.jpg"
+            data-title="Social Media Content Pillars"
+            data-caption="Strategy session covering Engage, Promote, Motivate, and Educate.">
+            <div class="aspect-[4/3] sm:aspect-[16/9] w-full bg-[#1a1a1a] overflow-hidden">
+              <img src="102_3.jpg" alt="Social Media Content Pillars Session" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" />
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold text-sm sm:text-base text-white">Social Media Content Pillars</h3>
+              <p class="text-xs text-white/70 mt-0.5">Strategy session covering Engage, Promote, Motivate, and Educate.</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 bg-[#0f0f0f] text-white pt-6 pb-safe text-center border-t border-white/10">
+    <p class="font-bold text-sm tracking-tight text-white">
+      <span class="text-[#dc2626]">&bull;</span> BLESS STUDIO
+    </p>
+    <p class="text-xs text-white/60 mt-1">Christmas Gathering &bull; December 19, 2026</p>
+    <a href="#top" class="inline-flex items-center gap-1.5 mt-4 px-5 py-2 rounded-full bg-white text-[#0f0f0f] text-xs font-semibold hover:bg-[#dc2626] hover:text-white active:scale-95 transition">
+      &uarr; Back to Top
+    </a>
+  </footer>
+
+  <!-- Full-Screen Touch-Friendly Lightbox Modal -->
+  <div id="lightbox" class="fixed inset-0 z-50 bg-black/95 hidden items-center justify-center p-4 pt-safe pb-safe" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <button id="lightbox-close" type="button" aria-label="Close preview"
+      class="absolute top-4 right-4 w-12 h-12 rounded-full bg-[#dc2626] text-white flex items-center justify-center text-2xl font-light hover:bg-[#b91c1c] transition">
+      &times;
+    </button>
+    <div class="max-w-4xl w-full flex flex-col items-center">
+      <img id="lightbox-img" src="" alt="" class="max-h-[72dvh] w-auto rounded-xl object-contain shadow-2xl border border-white/10" />
+      <div class="mt-4 text-center px-2">
+        <h3 id="lightbox-title" class="text-white font-bold text-base sm:text-lg"></h3>
+        <p id="lightbox-caption" class="text-white/75 text-xs sm:text-sm mt-1"></p>
+      </div>
+    </div>
   </div>
 
-  <!-- Lightweight JS: Reading Progress Bar + Toggleable Soft Snowfall -->
   <script>
+    // Lightweight Snowfall Animation
     (function () {
-      const container = document.getElementById('scrollContainer');
-      const progressBar = document.getElementById('progressBar');
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      const toggleBtn = document.getElementById('snow-toggle');
+      let enabled = true;
+      let width, height, flakes = [];
 
-      if (container && progressBar) {
-        container.addEventListener('scroll', () => {
-          const maxScroll = container.scrollHeight - container.clientHeight;
-          const pct = maxScroll > 0 ? (container.scrollTop / maxScroll) * 100 : 0;
-          progressBar.style.width = `${Math.max(8, Math.min(100, pct))}%`;
-        }, { passive: true });
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        const count = width < 640 ? 22 : 42;
+        flakes = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 2.2 + 1,
+          speedY: Math.random() * 0.65 + 0.3,
+          speedX: (Math.random() - 0.5) * 0.35,
+          opacity: Math.random() * 0.45 + 0.2
+        }));
       }
 
-      // Generate subtle snowflakes
-      const snowLayer = document.getElementById('snowLayer');
-      const snowToggleBtn = document.getElementById('snowToggleBtn');
-      const snowDot = document.getElementById('snowDot');
-      const snowLabel = document.getElementById('snowLabel');
-      let snowEnabled = true;
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        if (enabled) {
+          for (const f of flakes) {
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity * 0.6})`;
+            ctx.fill();
 
-      if (snowLayer) {
-        const flakeCount = 26;
-        for (let i = 0; i < flakeCount; i++) {
-          const flake = document.createElement('div');
-          flake.className = 'snowflake';
-          const size = Math.random() * 3.5 + 1.5;
-          flake.style.width = `${size}px`;
-          flake.style.height = `${size}px`;
-          flake.style.left = `${Math.random() * 100}vw`;
-          flake.style.animationDuration = `${Math.random() * 7 + 6}s`;
-          flake.style.animationDelay = `${Math.random() * 8}s`;
-          snowLayer.appendChild(flake);
+            f.y += f.speedY;
+            f.x += f.speedX;
+            if (f.y > height) {
+              f.y = -5;
+              f.x = Math.random() * width;
+            }
+            if (f.x > width) f.x = 0;
+            if (f.x < 0) f.x = width;
+          }
         }
+        requestAnimationFrame(draw);
       }
 
-      if (snowToggleBtn && snowLayer) {
-        snowToggleBtn.addEventListener('click', () => {
-          snowEnabled = !snowEnabled;
-          snowLayer.style.opacity = snowEnabled ? '1' : '0';
-          snowLabel.textContent = snowEnabled ? 'Snow: On' : 'Snow: Off';
-          snowDot.className = snowEnabled
-            ? 'w-1.5 h-1.5 rounded-full bg-festivePine'
-            : 'w-1.5 h-1.5 rounded-full bg-zinc-500';
-        });
+      toggleBtn.addEventListener('click', () => {
+        enabled = !enabled;
+        canvas.style.opacity = enabled ? '1' : '0';
+        toggleBtn.style.opacity = enabled ? '1' : '0.4';
+      });
+
+      window.addEventListener('resize', resize);
+      resize();
+      draw();
+    })();
+
+    // Lightbox Modal
+    (function () {
+      const lightbox = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      const title = document.getElementById('lightbox-title');
+      const caption = document.getElementById('lightbox-caption');
+      const closeBtn = document.getElementById('lightbox-close');
+
+      function openLightbox(btn) {
+        img.src = btn.dataset.src;
+        img.alt = btn.dataset.title;
+        title.textContent = btn.dataset.title;
+        caption.textContent = btn.dataset.caption;
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+        document.body.style.overflow = 'hidden';
       }
+
+      function closeLightbox() {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.lightbox-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => openLightbox(btn));
+      });
+
+      closeBtn.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+          closeLightbox();
+        }
+      });
     })();
   </script>
 </body>
